@@ -6,4 +6,8 @@ services:
       - 'POSTGRES_PASSWORD=secret'
       - 'POSTGRES_USER=myuser'
     ports:
+<<<<<<< HEAD
       - '5432:5432'
+=======
+      - '5432'
+>>>>>>> 8e680a3717a2e456a2d58efae2b7c09de1bc83ae

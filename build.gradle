@@ -20,6 +20,10 @@ repositories {
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-flyway'
+<<<<<<< HEAD
+=======
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+>>>>>>> 8e680a3717a2e456a2d58efae2b7c09de1bc83ae
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	implementation 'org.flywaydb:flyway-database-postgresql'
@@ -31,6 +35,10 @@ dependencies {
 	annotationProcessor 'org.projectlombok:lombok'
 	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-flyway-test'
+<<<<<<< HEAD
+=======
+	testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+>>>>>>> 8e680a3717a2e456a2d58efae2b7c09de1bc83ae
 	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testCompileOnly 'org.projectlombok:lombok'
