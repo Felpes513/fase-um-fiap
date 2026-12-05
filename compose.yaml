@@ -1,9 +1,41 @@
 services:
   postgres:
-    image: 'postgres:latest'
+    image: postgres:17
+    restart: unless-stopped
     environment:
-      - 'POSTGRES_DB=mydatabase'
-      - 'POSTGRES_PASSWORD=secret'
-      - 'POSTGRES_USER=myuser'
+      POSTGRES_DB: fiap_db
+      POSTGRES_USER: fiap_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD não configurada}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - fiap_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fiap_user -d fiap_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
     ports:
-      - '5432'
+      - "127.0.0.1:8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fiap_db
+      SPRING_DATASOURCE_USERNAME: fiap_user
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD não configurada}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - fiap_network
+
+volumes:
+  postgres_data:
+
+networks:
+  fiap_network:
+    driver: bridge
