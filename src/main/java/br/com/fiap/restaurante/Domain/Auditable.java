@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @MappedSuperclass
-public abstract class Auditoria {
+public abstract class Auditable {
 
     @CreationTimestamp
     @Column(
