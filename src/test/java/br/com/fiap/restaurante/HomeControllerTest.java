@@ -8,13 +8,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 class HomeControllerTest {
-
-	@Test
-	void returnsHelloWorldAtRoot() throws Exception {
-		MockMvcBuilders.standaloneSetup(new HomeController())
-				.build()
-				.perform(get("/"))
-				.andExpect(status().isOk())
-				.andExpect(content().string("Olá, mundo!"));
-	}
+    @Test
+    void returnsApiNameAtRoot() throws Exception {
+        MockMvcBuilders.standaloneSetup(new HomeController()).build()
+                .perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Restaurante FIAP - API de Pedidos"));
+    }
 }

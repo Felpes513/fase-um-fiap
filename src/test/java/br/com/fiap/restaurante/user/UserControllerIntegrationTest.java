@@ -1,0 +1,173 @@
+
+package br.com.fiap.restaurante.user;
+
+import br.com.fiap.restaurante.user.entity.User;
+import br.com.fiap.restaurante.user.repository.UserRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:restaurante;DB_CLOSE_DELAY=-1",
+        "spring.datasource.username=sa",
+        "spring.datasource.password=",
+        "spring.datasource.driver-class-name=org.h2.Driver",
+        "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
+        "spring.jpa.hibernate.ddl-auto=create-drop",
+        "spring.flyway.enabled=false"
+})
+@AutoConfigureMockMvc
+class UserControllerIntegrationTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private UserRepository repository;
+
+    private final BCryptPasswordEncoder passwordEncoder =
+            new BCryptPasswordEncoder();
+
+    @BeforeEach
+    void limparBanco() {
+        repository.deleteAll();
+    }
+
+    @Test
+    void deveCadastrarUsuarioComSucesso() throws Exception {
+
+        mockMvc.perform(post("/api/v1/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody(
+                                "João da Silva",
+                                "joao@email.com",
+                                "joaosilva"
+                        )))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").exists())
+                .andExpect(jsonPath("$.name").value("João da Silva"))
+                .andExpect(jsonPath("$.email").value("joao@email.com"))
+                .andExpect(jsonPath("$.login").value("joaosilva"))
+                .andExpect(jsonPath("$.userType").value("CLIENTE"))
+                .andExpect(jsonPath("$.lastUpdatedAt").exists())
+                .andExpect(jsonPath("$.password").doesNotExist());
+
+        assertEquals(1, repository.count());
+    }
+
+    @Test
+    void naoDeveCadastrarEmailDuplicado() throws Exception {
+
+        cadastrar("joao@email.com", "joaosilva");
+
+        mockMvc.perform(post("/api/v1/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody(
+                                "Maria Silva",
+                                "joao@email.com",
+                                "mariasilva"
+                        )))
+                .andExpect(status().isConflict());
+
+        assertEquals(1, repository.count());
+    }
+
+    @Test
+    void naoDeveCadastrarLoginDuplicado() throws Exception {
+
+        cadastrar("joao@email.com", "joaosilva");
+
+        mockMvc.perform(post("/api/v1/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody(
+                                "Maria Silva",
+                                "maria@email.com",
+                                "joaosilva"
+                        )))
+                .andExpect(status().isConflict());
+
+        assertEquals(1, repository.count());
+    }
+
+    @Test
+    void naoDeveCadastrarUsuarioComDadosInvalidos() throws Exception {
+
+        String jsonInvalido = """
+                {
+                    "name": "",
+                    "email": "email-invalido",
+                    "login": "",
+                    "password": "123",
+                    "address": "",
+                    "userType": null
+                }
+                """;
+
+        mockMvc.perform(post("/api/v1/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(jsonInvalido))
+                .andExpect(status().isBadRequest());
+
+        assertEquals(0, repository.count());
+    }
+
+    @Test
+    void deveArmazenarSenhaComBcrypt() throws Exception {
+
+        cadastrar("joao@email.com", "joaosilva");
+
+        User user = repository.findAll().get(0);
+
+        assertNotEquals("Senha123", user.getPassword());
+
+        assertTrue(
+                passwordEncoder.matches("Senha123", user.getPassword())
+        );
+    }
+
+    @Test
+    void devePreencherDataDeAtualizacaoAutomaticamente() throws Exception {
+
+        cadastrar("joao@email.com", "joaosilva");
+
+        User user = repository.findAll().get(0);
+
+        assertNotNull(user.getLastUpdatedAt());
+    }
+
+    private void cadastrar(String email, String login) throws Exception {
+
+        mockMvc.perform(post("/api/v1/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody(
+                                "João da Silva",
+                                email,
+                                login
+                        )))
+                .andExpect(status().isCreated());
+    }
+
+    private String requestBody(String name, String email, String login) {
+
+        return """
+                {
+                    "name": "%s",
+                    "email": "%s",
+                    "login": "%s",
+                    "password": "Senha123",
+                    "address": "Rua das Flores, 100",
+                    "userType": "CLIENTE"
+                }
+                """.formatted(name, email, login);
+    }
+}
