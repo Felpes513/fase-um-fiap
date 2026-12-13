@@ -1,4 +1,4 @@
-package com.seuprojeto.domain;
+package br.com.fiap.restaurante.Domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
