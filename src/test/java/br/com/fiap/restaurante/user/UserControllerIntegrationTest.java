@@ -58,6 +58,9 @@ class UserControllerIntegrationTest {
                 .andExpect(jsonPath("$.name").value("João da Silva"))
                 .andExpect(jsonPath("$.email").value("joao@email.com"))
                 .andExpect(jsonPath("$.login").value("joaosilva"))
+                .andExpect(jsonPath("$.address.zipCode").value("13000000"))
+                .andExpect(jsonPath("$.address.street").value("Rua das Flores"))
+                .andExpect(jsonPath("$.address.number").value(100))
                 .andExpect(jsonPath("$.userType").value("CLIENTE"))
                 .andExpect(jsonPath("$.lastUpdatedAt").exists())
                 .andExpect(jsonPath("$.password").doesNotExist());
@@ -108,7 +111,14 @@ class UserControllerIntegrationTest {
                     "email": "email-invalido",
                     "login": "",
                     "password": "123",
-                    "address": "",
+                    "address": {
+                        "zipCode": "",
+                        "street": "",
+                        "number": null,
+                        "city": "",
+                        "state": "",
+                        "country": ""
+                    },
                     "userType": null
                 }
                 """;
@@ -165,7 +175,14 @@ class UserControllerIntegrationTest {
                     "email": "%s",
                     "login": "%s",
                     "password": "Senha123",
-                    "address": "Rua das Flores, 100",
+                    "address": {
+                        "zipCode": "13000000",
+                        "street": "Rua das Flores",
+                        "number": 100,
+                        "city": "Campinas",
+                        "state": "São Paulo",
+                        "country": "Brasil"
+                    },
                     "userType": "CLIENTE"
                 }
                 """.formatted(name, email, login);

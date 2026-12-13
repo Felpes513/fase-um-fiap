@@ -1,3 +1,4 @@
+
 package br.com.fiap.restaurante.user.entity;
 
 import jakarta.persistence.*;
@@ -9,6 +10,7 @@ import java.time.LocalDateTime;
         @UniqueConstraint(name = "uk_users_login", columnNames = "login")
 })
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -25,8 +27,9 @@ public class User {
     @Column(nullable = false, length = 100)
     private String password;
 
-    @Column(nullable = false, length = 255)
-    private String address;
+    @OneToOne(cascade = CascadeType.ALL, optional = false)
+    @JoinColumn(name = "address_id", nullable = false, unique = true)
+    private Address address;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "user_type", nullable = false, length = 30)
@@ -36,14 +39,20 @@ public class User {
     private LocalDateTime lastUpdatedAt;
 
     @PrePersist
-    void onCreate() { lastUpdatedAt = LocalDateTime.now(); }
+    void onCreate() {
+        lastUpdatedAt = LocalDateTime.now();
+    }
 
     @PreUpdate
-    void onUpdate() { lastUpdatedAt = LocalDateTime.now(); }
+    void onUpdate() {
+        lastUpdatedAt = LocalDateTime.now();
+    }
 
-    protected User() {}
+    protected User() {
+    }
 
-    public User(String name, String email, String login, String password, String address, UserType userType) {
+    public User(String name, String email, String login,
+                String password, Address address, UserType userType) {
         this.name = name;
         this.email = email;
         this.login = login;
@@ -52,12 +61,35 @@ public class User {
         this.userType = userType;
     }
 
-    public Long getId() { return id; }
-    public String getName() { return name; }
-    public String getEmail() { return email; }
-    public String getLogin() { return login; }
-    public String getPassword() { return password; }
-    public String getAddress() { return address; }
-    public UserType getUserType() { return userType; }
-    public LocalDateTime getLastUpdatedAt() { return lastUpdatedAt; }
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getLogin() {
+        return login;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public UserType getUserType() {
+        return userType;
+    }
+
+    public LocalDateTime getLastUpdatedAt() {
+        return lastUpdatedAt;
+    }
 }
