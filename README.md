@@ -125,3 +125,43 @@ Os itens em aberto devem ser decididos em conjunto pela equipe:
 6. **Fluxo Git e Padrão de Commits:** Alinhar o uso de **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`), branches (`main` + `feature/...`), revisões via Pull Request e configuração de `user.name` e `user.email` de todos os membros.
 8. **Contrato HTTP:** Os endpoints serão disponibilizados sob `/api/v1` e os erros seguirão o formato ProblemDetail (RFC 7807).
 9. **Padrão de nomes de pacotes:** Código Java organizado em pacotes da base `br.com.fiap.restaurante`.
+<<<<<<< HEAD
+=======
+
+## RF001 — Cadastro de usuários
+
+Foi implementado o cadastro inicial em `POST /api/v1/users`.
+
+### Exemplo de requisição
+
+```json
+{
+  "name": "Maria Silva",
+  "email": "maria@email.com",
+  "login": "maria",
+  "password": "SenhaSegura123",
+  "address": "Rua das Flores, 100 - São Paulo/SP",
+  "userType": "CLIENTE"
+}
+```
+
+O campo `userType` aceita `CLIENTE` ou `DONO_RESTAURANTE`. A resposta retorna HTTP `201 Created`, o identificador, os dados cadastrais e `lastUpdatedAt`. A senha não é devolvida e é persistida usando BCrypt. E-mail e login possuem restrição de unicidade; duplicidades retornam HTTP `409 Conflict`. Campos obrigatórios e e-mail inválido retornam HTTP `400 Bad Request` em `ProblemDetail`.
+
+### Testes
+
+Os testes de integração do cadastro ficam em `src/test/java/br/com/fiap/restaurante/user/controller/UserControllerTest.java` e usam H2 em memória, sem alterar o PostgreSQL de desenvolvimento. Eles cobrem cadastro com sucesso, validação de campos obrigatórios, e-mail duplicado, timestamp e armazenamento da senha em hash.
+
+Execute na raiz do projeto:
+
+```bash
+./gradlew test
+```
+
+No Windows:
+
+```bat
+gradlew.bat test
+```
+
+O banco PostgreSQL é criado/evoluído pela migration `V1__create_users.sql` via Flyway.
+>>>>>>> eb1352a (feat(user): implementa cadastro de usuarios (RF001))
