@@ -1,12 +1,15 @@
-package br.com.fiap.restaurante.Domain;
+package br.com.fiap.restaurante.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -18,7 +21,6 @@ import java.util.Objects;
 import java.util.UUID;
 
 import org.hibernate.Hibernate;
-import org.springframework.data.annotation.Id;
 
 @Entity
 @Table(
@@ -46,19 +48,10 @@ public class Address extends Auditable {
     @Column(nullable = false, length = 150)
     private String street;
 
-    @NotBlank
-    @Size(max = 10)
+    @NotNull
+    @Positive
     @Column(nullable = false, length = 10)
-    private String number;
-
-    @Size(max = 100)
-    @Column(length = 100)
-    private String complement;
-
-    @NotBlank
-    @Size(max = 100)
-    @Column(nullable = false, length = 100)
-    private String neighborhood;
+    private Integer number;
 
     @NotBlank
     @Size(max = 100)
@@ -74,6 +67,12 @@ public class Address extends Auditable {
     @Size(max = 10)
     @Column(name = "zip_code", nullable = false, length = 10)
     private String zipCode;
+
+    @NotBlank
+    @Size(max = 40)
+    @Column(nullable = false, length = 40)
+    private String country;
+    
 
     @Override
     public final boolean equals(Object o) {

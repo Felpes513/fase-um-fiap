@@ -50,10 +50,10 @@ class UserControllerTest {
                         "street": "Rua das Flores",
                         "number": 100,
                         "city": "Campinas",
-                        "state": "São Paulo",
+                        "state": "SP",
                         "country": "Brasil"
                     },
-                    "userType": "CLIENTE"
+                    "restaurantOwner": false
                 }
                 """;
 
@@ -66,22 +66,22 @@ class UserControllerTest {
                 .andExpect(jsonPath("$.email").value("maria@email.com"))
                 .andExpect(jsonPath("$.login").value("maria"))
                 .andExpect(jsonPath("$.address.zipCode").value("13000000"))
-                .andExpect(jsonPath("$.userType").value("CLIENTE"))
-                .andExpect(jsonPath("$.lastUpdatedAt", notNullValue()))
+                .andExpect(jsonPath("$.restaurantOwner").value(false))
+                .andExpect(jsonPath("$.updatedAt", notNullValue()))
                 .andExpect(jsonPath("$.password").doesNotExist());
 
         var saved = userRepository.findAll().get(0);
 
         org.junit.jupiter.api.Assertions.assertNotEquals(
-                "SenhaSegura123", saved.getPassword()
+                "SenhaSegura123", saved.getHashPassword()
         );
 
         org.junit.jupiter.api.Assertions.assertTrue(
-                saved.getPassword().startsWith("$2a$")
+                saved.getHashPassword().startsWith("$2a$")
         );
 
         org.junit.jupiter.api.Assertions.assertNotNull(
-                saved.getLastUpdatedAt()
+                saved.getUpdatedAt()
         );
     }
 
@@ -109,10 +109,10 @@ class UserControllerTest {
                         "street": "Rua das Flores",
                         "number": 100,
                         "city": "Campinas",
-                        "state": "São Paulo",
+                        "state": "SP",
                         "country": "Brasil"
                     },
-                    "userType": "CLIENTE"
+                    "restaurantOwner": false
                 }
                 """;
 

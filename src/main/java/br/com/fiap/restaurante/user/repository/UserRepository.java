@@ -1,9 +1,12 @@
 package br.com.fiap.restaurante.user.repository;
 
-import br.com.fiap.restaurante.user.entity.User;
+import java.util.UUID;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface UserRepository extends JpaRepository<User, Long> {
+import br.com.fiap.restaurante.domain.User;
+
+public interface UserRepository extends JpaRepository<User, UUID> {
     boolean existsByEmailIgnoreCase(String email);
     boolean existsByLoginIgnoreCase(String login);
 }

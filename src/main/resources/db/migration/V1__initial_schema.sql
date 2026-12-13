@@ -4,13 +4,11 @@ CREATE TABLE tb_address (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
     street VARCHAR(150) NOT NULL,
-    number VARCHAR(10) NOT NULL,
-    complement VARCHAR(100),
-
-    neighborhood VARCHAR(100) NOT NULL,
+    number INTEGER NOT NULL,
     city VARCHAR(100) NOT NULL,
     state VARCHAR(2) NOT NULL,
     zip_code VARCHAR(10) NOT NULL,
+    country VARCHAR(40) NOT NULL,
 
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP

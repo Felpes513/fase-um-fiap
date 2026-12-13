@@ -1,8 +1,9 @@
 package br.com.fiap.restaurante.user.dto;
 
-import br.com.fiap.restaurante.user.entity.Address;
 
 import java.util.UUID;
+
+import br.com.fiap.restaurante.domain.Address;
 
 public record AddressResponse(
         UUID id,

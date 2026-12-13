@@ -1,6 +1,5 @@
 package br.com.fiap.restaurante.user.dto;
 
-import br.com.fiap.restaurante.user.entity.UserType;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -31,6 +30,6 @@ public record CreateUserRequest(
         AddressRequest address,
 
         @NotNull
-        UserType userType
-
+        @Valid
+        Boolean restaurantOwner
 ) {}

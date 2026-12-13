@@ -1,7 +1,7 @@
 
 package br.com.fiap.restaurante.user;
 
-import br.com.fiap.restaurante.user.entity.User;
+import br.com.fiap.restaurante.domain.User;
 import br.com.fiap.restaurante.user.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -61,8 +61,8 @@ class UserControllerIntegrationTest {
                 .andExpect(jsonPath("$.address.zipCode").value("13000000"))
                 .andExpect(jsonPath("$.address.street").value("Rua das Flores"))
                 .andExpect(jsonPath("$.address.number").value(100))
-                .andExpect(jsonPath("$.userType").value("CLIENTE"))
-                .andExpect(jsonPath("$.lastUpdatedAt").exists())
+                .andExpect(jsonPath("$.restaurantOwner").value(false))
+                .andExpect(jsonPath("$.updatedAt").exists())
                 .andExpect(jsonPath("$.password").doesNotExist());
 
         assertEquals(1, repository.count());
@@ -119,7 +119,7 @@ class UserControllerIntegrationTest {
                         "state": "",
                         "country": ""
                     },
-                    "userType": null
+                    "restaurantOwner": null
                 }
                 """;
 
@@ -138,10 +138,10 @@ class UserControllerIntegrationTest {
 
         User user = repository.findAll().get(0);
 
-        assertNotEquals("Senha123", user.getPassword());
+        assertNotEquals("Senha123", user.getHashPassword());
 
         assertTrue(
-                passwordEncoder.matches("Senha123", user.getPassword())
+                passwordEncoder.matches("Senha123", user.getHashPassword())
         );
     }
 
@@ -152,7 +152,7 @@ class UserControllerIntegrationTest {
 
         User user = repository.findAll().get(0);
 
-        assertNotNull(user.getLastUpdatedAt());
+        assertNotNull(user.getUpdatedAt());
     }
 
     private void cadastrar(String email, String login) throws Exception {
@@ -180,10 +180,10 @@ class UserControllerIntegrationTest {
                         "street": "Rua das Flores",
                         "number": 100,
                         "city": "Campinas",
-                        "state": "São Paulo",
+                        "state": "SP",
                         "country": "Brasil"
                     },
-                    "userType": "CLIENTE"
+                    "restaurantOwner": false
                 }
                 """.formatted(name, email, login);
     }

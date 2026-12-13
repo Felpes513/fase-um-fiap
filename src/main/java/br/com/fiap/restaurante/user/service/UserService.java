@@ -3,8 +3,8 @@ package br.com.fiap.restaurante.user.service;
 
 import br.com.fiap.restaurante.user.dto.CreateUserRequest;
 import br.com.fiap.restaurante.user.dto.UserResponse;
-import br.com.fiap.restaurante.user.entity.Address;
-import br.com.fiap.restaurante.user.entity.User;
+import br.com.fiap.restaurante.domain.Address;
+import br.com.fiap.restaurante.domain.User;
 import br.com.fiap.restaurante.user.exception.DuplicateUserDataException;
 import br.com.fiap.restaurante.user.repository.UserRepository;
 
@@ -33,23 +33,22 @@ public class UserService {
             throw new DuplicateUserDataException("Login já cadastrado.");
         }
 
-        Address address = new Address(
-                request.address().zipCode().trim(),
-                request.address().street().trim(),
+        Address address = new Address(null,
+                request.address().street(),
                 request.address().number(),
-                request.address().city().trim(),
-                request.address().state().trim(),
-                request.address().country().trim()
+                request.address().city(),
+                request.address().state(),
+                request.address().zipCode(),
+                request.address().country()
         );
 
-        User user = new User(
-                request.name().trim(),
-                request.email().trim().toLowerCase(),
-                request.login().trim(),
-                passwordEncoder.encode(request.password()),
-                address,
-                request.userType()
-        );
+        User user = new User(null,
+                            request.name(),
+                            request.email().toLowerCase(),
+                            request.login().toLowerCase(),
+                            passwordEncoder.encode(request.password()),
+                            request.restaurantOwner(),
+                            address);
 
         return UserResponse.from(repository.save(user));
     }

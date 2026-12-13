@@ -1,11 +1,13 @@
-package br.com.fiap.restaurante.Domain;
+package br.com.fiap.restaurante.domain;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.ForeignKey;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -23,7 +25,6 @@ import java.util.Objects;
 import java.util.UUID;
 
 import org.hibernate.Hibernate;
-import org.springframework.data.annotation.Id;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -76,7 +77,7 @@ public class User extends Auditable {
     @Column(name = "restaurant_owner", nullable = false )
     private Boolean restaurantOwner;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.PERSIST)
     @JoinColumn(name = "address_id", nullable = false, foreignKey = @ForeignKey( name = "fk_users_address"))
     private Address address;
 
