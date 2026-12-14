@@ -11,7 +11,7 @@ RUN ./gradlew dependencies --no-daemon
 
 COPY src ./src
 
-RUN ./gradlew bootJar --no-daemon
+RUN ./gradlew test bootJar --no-daemon
 
 FROM eclipse-temurin:21-jre
 
