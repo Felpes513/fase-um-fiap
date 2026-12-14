@@ -47,7 +47,7 @@ public class UserService {
                             request.email().toLowerCase(),
                             request.login().toLowerCase(),
                             passwordEncoder.encode(request.password()),
-                            request.restaurantOwner(),
+                            request.userType(),
                             address);
 
         return UserResponse.from(repository.save(user));

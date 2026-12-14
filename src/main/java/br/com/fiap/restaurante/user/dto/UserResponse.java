@@ -1,6 +1,7 @@
 package br.com.fiap.restaurante.user.dto;
 
 import br.com.fiap.restaurante.domain.User;
+import br.com.fiap.restaurante.domain.UserType;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -11,7 +12,7 @@ public record UserResponse(
         String email,
         String login,
         AddressResponse address,
-        Boolean restaurantOwner,
+        UserType userType,
         LocalDateTime updatedAt
 ) {
 
@@ -22,7 +23,7 @@ public record UserResponse(
                 user.getEmail(),
                 user.getLogin(),
                 AddressResponse.from(user.getAddress()),
-                user.getRestaurantOwner(),
+                user.getUserType(),
                 user.getUpdatedAt()
         );
     }

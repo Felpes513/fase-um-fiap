@@ -125,8 +125,6 @@ Os itens em aberto devem ser decididos em conjunto pela equipe:
 6. **Fluxo Git e Padrão de Commits:** Alinhar o uso de **Conventional Commits** (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`), branches (`main` + `feature/...`), revisões via Pull Request e configuração de `user.name` e `user.email` de todos os membros.
 8. **Contrato HTTP:** Os endpoints serão disponibilizados sob `/api/v1` e os erros seguirão o formato ProblemDetail (RFC 7807).
 9. **Padrão de nomes de pacotes:** Código Java organizado em pacotes da base `br.com.fiap.restaurante`.
-<<<<<<< HEAD
-=======
 
 ## RF001 — Cadastro de usuários
 
@@ -164,4 +162,3 @@ gradlew.bat test
 ```
 
 O banco PostgreSQL é criado/evoluído pela migration `V1__create_users.sql` via Flyway.
->>>>>>> eb1352a (feat(user): implementa cadastro de usuarios (RF001))

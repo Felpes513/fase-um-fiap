@@ -8,6 +8,8 @@ import jakarta.persistence.ForeignKey;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -74,8 +76,9 @@ public class User extends Auditable {
     @Column(name = "hash_password", nullable = false )
     private String hashPassword;
 
-    @Column(name = "restaurant_owner", nullable = false )
-    private Boolean restaurantOwner;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "user_type", nullable = false, length = 30)
+    private UserType userType;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.PERSIST)
     @JoinColumn(name = "address_id", nullable = false, foreignKey = @ForeignKey( name = "fk_users_address"))

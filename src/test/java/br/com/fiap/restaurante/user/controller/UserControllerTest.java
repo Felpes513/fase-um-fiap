@@ -53,7 +53,7 @@ class UserControllerTest {
                         "state": "SP",
                         "country": "Brasil"
                     },
-                    "restaurantOwner": false
+                    "userType": "CLIENTE"
                 }
                 """;
 
@@ -66,7 +66,7 @@ class UserControllerTest {
                 .andExpect(jsonPath("$.email").value("maria@email.com"))
                 .andExpect(jsonPath("$.login").value("maria"))
                 .andExpect(jsonPath("$.address.zipCode").value("13000000"))
-                .andExpect(jsonPath("$.restaurantOwner").value(false))
+                .andExpect(jsonPath("$.userType").value("CLIENTE"))
                 .andExpect(jsonPath("$.updatedAt", notNullValue()))
                 .andExpect(jsonPath("$.password").doesNotExist());
 
@@ -112,7 +112,7 @@ class UserControllerTest {
                         "state": "SP",
                         "country": "Brasil"
                     },
-                    "restaurantOwner": false
+                    "userType": "CLIENTE"
                 }
                 """;
 
