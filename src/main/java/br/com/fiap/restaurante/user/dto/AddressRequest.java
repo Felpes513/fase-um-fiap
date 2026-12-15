@@ -23,6 +23,7 @@ public record AddressRequest(
         String city,
 
         @NotBlank
+        @Size(max = 2)
         String state,
 
         @NotBlank
