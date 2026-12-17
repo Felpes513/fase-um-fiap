@@ -20,6 +20,7 @@ public record AddressRequest(
         Integer number,
 
         @NotBlank
+        @Size(max = 100)
         String city,
 
         @NotBlank

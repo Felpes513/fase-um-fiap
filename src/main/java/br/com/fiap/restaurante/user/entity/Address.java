@@ -18,16 +18,16 @@ public class Address {
     @Column(nullable = false, length = 50)
     private String street;
 
-    @Column(nullable = false)
-    private Integer number;
+    @Column(nullable = false, length = 10)
+    private String number;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(nullable = false, length = 100)
     private String city;
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String state;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(columnDefinition = "TEXT")
     private String country;
 
     protected Address() {
@@ -37,7 +37,7 @@ public class Address {
                    String city, String state, String country) {
         this.zipCode = zipCode;
         this.street = street;
-        this.number = number;
+        this.number = number.toString();
         this.city = city;
         this.state = state;
         this.country = country;
@@ -56,7 +56,7 @@ public class Address {
     }
 
     public Integer getNumber() {
-        return number;
+        return Integer.valueOf(number);
     }
 
     public String getCity() {

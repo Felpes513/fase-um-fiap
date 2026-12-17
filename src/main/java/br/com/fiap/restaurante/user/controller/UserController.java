@@ -13,6 +13,8 @@ public class UserController {
     private final UserService service;
     public UserController(UserService service) { this.service = service; }
 
+    @io.swagger.v3.oas.annotations.Operation(summary = "Cadastro público de usuário")
+    @io.swagger.v3.oas.annotations.security.SecurityRequirements
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse create(@Valid @RequestBody CreateUserRequest request) {

@@ -9,16 +9,17 @@ COPY settings.gradle build.gradle ./
 
 RUN ./gradlew dependencies --no-daemon
 
-COPY src ./src
+COPY src/main ./src/main
 
-RUN ./gradlew bootJar --no-daemon
+RUN ./gradlew clean bootJar --no-daemon
 
 FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
 RUN groupadd --system appgroup && \
-    useradd --system --gid appgroup appuser
+    useradd --system --gid appgroup appuser && \
+    install -d -m 0700 -o appuser -g appgroup /var/lib/restaurante/keys
 
 COPY --from=build --chown=appuser:appgroup /app/build/libs/app.jar app.jar
 

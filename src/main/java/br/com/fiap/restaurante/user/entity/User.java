@@ -1,21 +1,21 @@
-
 package br.com.fiap.restaurante.user.entity;
 
 import jakarta.persistence.*;
+import java.util.UUID;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "users", uniqueConstraints = {
+@Table(name = "tb_users", uniqueConstraints = {
         @UniqueConstraint(name = "uk_users_email", columnNames = "email"),
         @UniqueConstraint(name = "uk_users_login", columnNames = "login")
 })
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
-    @Column(nullable = false, length = 150)
+    @Column(name = "full_name", nullable = false, length = 150)
     private String name;
 
     @Column(nullable = false, length = 180)
@@ -24,18 +24,17 @@ public class User {
     @Column(nullable = false, length = 60)
     private String login;
 
-    @Column(nullable = false, length = 100)
+    @Column(name = "hash_password", nullable = false, columnDefinition = "TEXT")
     private String password;
 
-    @OneToOne(cascade = CascadeType.ALL, optional = false)
-    @JoinColumn(name = "address_id", nullable = false, unique = true)
+    @ManyToOne(cascade = CascadeType.PERSIST, optional = false)
+    @JoinColumn(name = "address_id", nullable = false)
     private Address address;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "user_type", nullable = false, length = 30)
-    private UserType userType;
+    @Column(name = "restaurant_owner", nullable = false)
+    private boolean restaurantOwner;
 
-    @Column(name = "last_updated_at", nullable = false)
+    @Column(name = "updated_at", nullable = false)
     private LocalDateTime lastUpdatedAt;
 
     @PrePersist
@@ -58,10 +57,10 @@ public class User {
         this.login = login;
         this.password = password;
         this.address = address;
-        this.userType = userType;
+        this.restaurantOwner = userType == UserType.DONO_RESTAURANTE;
     }
 
-    public Long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -86,7 +85,7 @@ public class User {
     }
 
     public UserType getUserType() {
-        return userType;
+        return restaurantOwner ? UserType.DONO_RESTAURANTE : UserType.CLIENTE;
     }
 
     public LocalDateTime getLastUpdatedAt() {

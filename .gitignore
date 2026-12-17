@@ -37,3 +37,9 @@ out/
 .vscode/
 
 .env
+keys/
+*.key
+*.der
+*.pem
+*.p12
+*.jks

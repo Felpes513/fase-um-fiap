@@ -30,14 +30,18 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fiap_db
       SPRING_DATASOURCE_USERNAME: fiap_user
       SPRING_DATASOURCE_PASSWORD: "1515"
+      JWT_KEY_DIRECTORY: /var/lib/restaurante/keys
     depends_on:
       postgres:
         condition: service_healthy
     networks:
       - fiap_network
+    volumes:
+      - jwt_keys:/var/lib/restaurante/keys
 
 volumes:
   postgres_data:
+  jwt_keys:
 
 networks:
   fiap_network:

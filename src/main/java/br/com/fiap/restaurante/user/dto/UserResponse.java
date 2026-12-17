@@ -3,10 +3,11 @@ package br.com.fiap.restaurante.user.dto;
 import br.com.fiap.restaurante.user.entity.User;
 import br.com.fiap.restaurante.user.entity.UserType;
 
+import java.util.UUID;
 import java.time.LocalDateTime;
 
 public record UserResponse(
-        Long id,
+        UUID id,
         String name,
         String email,
         String login,

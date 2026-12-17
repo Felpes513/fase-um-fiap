@@ -1,0 +1,249 @@
+{
+  "info": {
+    "_postman_id": "9ec32b7d-3059-4439-9a7a-bc93331d2bcd",
+    "name": "Fiap",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47887092"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Teste 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"login\": \"avaliador\",\n    \"password\": \"SenhaTeste123!\"\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Generated from cURL: curl --request POST \\\n  --url 'http://localhost:8081/api/v1/auth/login' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"login\": \"avaliador\",\n    \"password\": \"SenhaTeste123!\"\n  }'"
+          },
+          "response": []
+        },
+        {
+          "name": "Teste 2",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"login\": \"avaliador\",\n    \"password\": \"SenhaIncorreta!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Teste 3",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"login\": \"Teste\",\n    \"password\": \"SenhaTeste123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Teste 4",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"\",\n  \"password\": \"SenhaTeste123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Teste 5",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"avaliador\",\n  \"password\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Teste 6",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Descrição dos testes\n\nTeste 1:\n\n- Teste de login com credenciais válidas - Status Code 200\n    \n\nTeste 2 e 3\n\n- Testes de login com credenciais inválidas - Status Code 401\n    \n\nTeste 4 e 5\n\n- Testes de login com credenciais não informadas - Status Code 400\n    \n\nTeste 6\n\n- Teste de login sem envio total de informações - Status Code 400"
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Cadastro de Usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Usuario Avaliador\",\n    \"email\": \"avaliador@exemplo.com\",\n    \"login\": \"avaliador\",\n    \"password\": \"SenhaTeste123!\",\n    \"address\": {\n        \"zipCode\": \"09000000\",\n        \"street\": \"Rua de Teste\",\n        \"number\": 100,\n        \"city\": \"Santo André\",\n        \"state\": \"São Paulo\",\n        \"country\": \"Brasil\"\n    },\n    \"userType\": \"CLIENTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            },
+            "description": "Generated from cURL: curl --request POST \\\n  --url 'http://localhost:8081/api/v1/users' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"name\": \"Usuario Avaliador\",\n    \"email\": \"avaliador@exemplo.com\",\n    \"login\": \"avaliador\",\n    \"password\": \"SenhaTeste123!\",\n    \"address\": {\n      \"zipCode\": \"09000000\",\n      \"street\": \"Rua de Teste\",\n      \"number\": 100,\n      \"city\": \"Santo André\",\n      \"state\": \"São Paulo\",\n      \"country\": \"Brasil\"\n    },\n    \"userType\": \"CLIENTE\"\n  }'"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

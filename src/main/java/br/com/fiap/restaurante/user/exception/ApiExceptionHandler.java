@@ -1,5 +1,8 @@
 package br.com.fiap.restaurante.user.exception;
 
+import br.com.fiap.restaurante.auth.exception.InvalidCredentialsException;
+import br.com.fiap.restaurante.auth.exception.AuthenticationFailureException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -15,8 +18,18 @@ public class ApiExceptionHandler {
         return problem;
     }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    ProblemDetail handleValidation(MethodArgumentNotValidException ex) {
+    @ExceptionHandler(AuthenticationFailureException.class)
+    ProblemDetail authenticationFailure() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Falha interna na autenticação.");
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    ProblemDetail invalidCredentials() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Credenciais inválidas.");
+    }
+
+    @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
+    ProblemDetail handleValidation() {
         ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
         problem.setTitle("Dados inválidos");
         problem.setDetail("Verifique os campos obrigatórios e seus formatos.");

@@ -8,7 +8,7 @@ import br.com.fiap.restaurante.user.entity.User;
 import br.com.fiap.restaurante.user.exception.DuplicateUserDataException;
 import br.com.fiap.restaurante.user.repository.UserRepository;
 
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,9 +16,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserService {
 
     private final UserRepository repository;
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository repository) {
+    public UserService(UserRepository repository, PasswordEncoder passwordEncoder) {
+        this.passwordEncoder = passwordEncoder;
         this.repository = repository;
     }
 
@@ -29,7 +30,7 @@ public class UserService {
             throw new DuplicateUserDataException("E-mail já cadastrado.");
         }
 
-        if (repository.existsByLoginIgnoreCase(request.login())) {
+        if (repository.existsByLoginIgnoreCase(request.login().trim())) {
             throw new DuplicateUserDataException("Login já cadastrado.");
         }
 
