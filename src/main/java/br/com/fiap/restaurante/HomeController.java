@@ -8,6 +8,6 @@ public class HomeController {
 
 	@GetMapping("/")
 	public String home() {
-		return "Restaurante FIAP - API de Pedidos";
+		return "Restaurantes FIAP - API de Pedidos";
 	}
 }

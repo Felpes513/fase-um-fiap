@@ -4,6 +4,7 @@ import br.com.fiap.restaurante.auth.exception.InvalidCredentialsException;
 import br.com.fiap.restaurante.auth.exception.AuthenticationFailureException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -34,5 +35,15 @@ public class ApiExceptionHandler {
         problem.setTitle("Dados inválidos");
         problem.setDetail("Verifique os campos obrigatórios e seus formatos.");
         return problem;
+    }
+
+    @ExceptionHandler(DadosDivergentesException.class)
+    ProblemDetail invalidDataIdentification (){
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Invalid Data.");
+    }
+
+    @ExceptionHandler(UsuarioDesconhecidoException.class)
+    ProblemDetail unknownUser() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Unknown user");
     }
 }

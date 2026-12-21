@@ -1,10 +1,21 @@
 package br.com.fiap.restaurante.user.controller;
 
+import br.com.fiap.restaurante.user.dto.ChangePasswordRequest;
 import br.com.fiap.restaurante.user.dto.CreateUserRequest;
 import br.com.fiap.restaurante.user.dto.UserResponse;
 import br.com.fiap.restaurante.user.service.UserService;
+import io.swagger.v3.core.util.Json;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
+
+import java.util.UUID;
+
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -19,5 +30,23 @@ public class UserController {
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse create(@Valid @RequestBody CreateUserRequest request) {
         return service.create(request);
+    }
+
+    @PatchMapping("/change-password")
+    @SecurityRequirement(name = "bearerAuth")
+    public ResponseEntity<ProblemDetail> changePassword(@RequestBody @Valid ChangePasswordRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+        
+        UUID userId = UUID.fromString(jwt.getSubject());
+        if (userId == null) {
+            return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .body(ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Unknown user"));
+        }
+        service.changePassword(userId, request);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(ProblemDetail.forStatusAndDetail(HttpStatus.OK, "Password changed successfully"));
     }
 }

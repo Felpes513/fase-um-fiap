@@ -1,9 +1,10 @@
 {
   "info": {
-    "_postman_id": "9ec32b7d-3059-4439-9a7a-bc93331d2bcd",
+    "_postman_id": "f4f1ce8d-b514-4096-8662-3d7e37eac342",
     "name": "Fiap",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "47887092"
+    "_exporter_id": "46090426",
+    "_collection_link": "https://go.postman.co/collection/46090426-f4f1ce8d-b514-4096-8662-3d7e37eac342?source=collection_link"
   },
   "item": [
     {
@@ -240,6 +241,119 @@
               ]
             },
             "description": "Generated from cURL: curl --request POST \\\n  --url 'http://localhost:8081/api/v1/users' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"name\": \"Usuario Avaliador\",\n    \"email\": \"avaliador@exemplo.com\",\n    \"login\": \"avaliador\",\n    \"password\": \"SenhaTeste123!\",\n    \"address\": {\n      \"zipCode\": \"09000000\",\n      \"street\": \"Rua de Teste\",\n      \"number\": 100,\n      \"city\": \"Santo André\",\n      \"state\": \"São Paulo\",\n      \"country\": \"Brasil\"\n    },\n    \"userType\": \"CLIENTE\"\n  }'"
+          },
+          "response": []
+        },
+        {
+          "name": "Trocar senha sem login - Falha",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"stringst\",\n  \"newPassword\": \"TesteLocal123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/users/change-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "change-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Trocar senha token invalido ou expirado - Falha",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "fasfasfasdfsdfd",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"stringst\",\n  \"newPassword\": \"TesteLocal123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/users/change-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "change-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Trocar senha token valido - Sucesso",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJraWQiOiJRLUhJdzBUb3N1MktvV2ZsZUhBZl83dzhRWkc5MEVBc000YTUxZ3cwcTh3IiwidHlwIjoiSldUIiwiYWxnIjoiUlMyNTYifQ.eyJpc3MiOiJmaWFwLXJlc3RhdXJhbnRlIiwic3ViIjoiNTYwYjQ0ZDUtYTBmZC00YzA4LTgwZjMtYmI0NzI5YmY2MzlkIiwiYXVkIjoiZmlhcC1yZXN0YXVyYW50ZS1hcGkiLCJleHAiOjE3OTc4MjUyMzQsImlhdCI6MTc5NzgyMTYzNH0.RIRpnzP6D_LZuifq6ghFMtMSB67SKOVX2vyIgkLnCc6FduaMGsN7NLkAWlPgyroWC61lvtyIaFBY__I1LuUi1b8bP8NRYwXtcjLhp4aaddon7ucQHHe43LxwtFKlQPGVg6shjYfLbegIz7Hhipk8wG4ocLoN_cx0_y3XilOZ6l_GR0cnaX6QWyr6SEtwcWwqdig7-eRRjUL_Pfxd4HjrK8Xo7CLkPnJkDACmr0Oxx4CiLYvUr07e7nAz30jbDLFXNzMhTi9ltgIyKrVhE0sCwZ2bnyZfzd-vTZbGtyHfg_bCuUTOcmMJYgOjkZ4d6UsZJqKZ4UpbvbgBbpOLpjZuPQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"novaSenha\",\n  \"newPassword\": \"TesteLocal123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/users/change-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "change-password"
+              ]
+            }
           },
           "response": []
         }

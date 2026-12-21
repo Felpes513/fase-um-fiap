@@ -2,6 +2,7 @@ package br.com.fiap.restaurante.user.entity;
 
 import jakarta.persistence.*;
 import java.util.UUID;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -91,4 +92,9 @@ public class User {
     public LocalDateTime getLastUpdatedAt() {
         return lastUpdatedAt;
     }
+
+    public void setPassword(String encode) {
+        this.password = encode;
+    }
 }
+

@@ -13,6 +13,6 @@ class HomeControllerTest {
         MockMvcBuilders.standaloneSetup(new HomeController()).build()
                 .perform(get("/"))
                 .andExpect(status().isOk())
-                .andExpect(content().string("Restaurante FIAP - API de Pedidos"));
+                .andExpect(content().string("Restaurantes FIAP - API de Pedidos"));
     }
 }

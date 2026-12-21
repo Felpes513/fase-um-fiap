@@ -1,12 +1,16 @@
 
 package br.com.fiap.restaurante.user.service;
 
+import br.com.fiap.restaurante.user.dto.ChangePasswordRequest;
 import br.com.fiap.restaurante.user.dto.CreateUserRequest;
 import br.com.fiap.restaurante.user.dto.UserResponse;
 import br.com.fiap.restaurante.user.entity.Address;
 import br.com.fiap.restaurante.user.entity.User;
+import br.com.fiap.restaurante.user.exception.DadosDivergentesException;
 import br.com.fiap.restaurante.user.exception.DuplicateUserDataException;
+import br.com.fiap.restaurante.user.exception.UsuarioDesconhecidoException;
 import br.com.fiap.restaurante.user.repository.UserRepository;
+import java.util.UUID;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -53,5 +57,16 @@ public class UserService {
         );
 
         return UserResponse.from(repository.save(user));
+    }
+
+    @Transactional
+    public void changePassword(UUID userId, ChangePasswordRequest dto) {
+        User user = repository.findById(userId).orElseThrow(UsuarioDesconhecidoException::new);
+
+        if (!passwordEncoder.matches(dto.currentPassword(), user.getPassword())) {
+            throw new DadosDivergentesException("Invalid data.");
+        }
+        user.setPassword(passwordEncoder.encode(dto.newPassword()));
+        repository.save(user);
     }
 }
