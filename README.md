@@ -11,6 +11,7 @@
     * `Eduardo Jerônimo Bernardino` — `netedj@gmail.com`
     * `Marcos Romero Nascimento Cabral da Costa` — `romero.marcos@gmail.com`
     * `Felipe Souza Moreira` — `felipemoreira2003@gmail.com`
+    * `Henrique Vita Velloso` — `hvita33@gmail.com`
 
 
 ---
