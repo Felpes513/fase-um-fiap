@@ -5,7 +5,6 @@ import br.com.fiap.restaurante.user.dto.CreateUserRequest;
 import br.com.fiap.restaurante.user.dto.UserResponse;
 import br.com.fiap.restaurante.user.entity.User;
 import br.com.fiap.restaurante.user.service.UserService;
-import io.swagger.v3.core.util.Json;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 
@@ -13,8 +12,6 @@ import java.awt.print.Pageable;
 import java.util.UUID;
 
 import jakarta.validation.constraints.NotNull;
-import org.springframework.data.domain.Page;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 
@@ -59,23 +56,25 @@ public class UserController {
     //GET /api/v1/users?name={name}
 
     @GetMapping
-    public ResponseEntity<UserResponse> pesquisarPorLogin(@PathVariable @NotNull CreateUserRequest createUserRequest) {
+    public ResponseEntity<UserResponse> pesquisarPorLogin(@PathVariable @NotNull User user) {
 
-        UserResponse userResponse = service.pesquisarPorLogin(createUserRequest.login());
+        UserResponse userResponse = service.pesquisarPorLogin(user.getLogin());
         return ResponseEntity.ok(userResponse);
 
     }
 
     // Funcionalidade de atualização de usuários
-    @PutMapping("/{id}")
-    public ResponseEntity<UserResponse> atualizar(@PathVariable @NotNull Long id, @RequestBody @Valid UserResponse dto) {
-        UserResponse atualizado = service.atualizarById(id, dto);
+    @PutMapping
+    @SecurityRequirement(name = "bearerAuth")
+    public ResponseEntity<UserResponse> atualizar(@Valid @RequestBody User user) {
+        UserResponse atualizado = service.atualizar(user);
         return ResponseEntity.ok(atualizado);
     }
 
     // Funcionalidade de exclusão de usuários
     @DeleteMapping("/{id}")
-    public ResponseEntity<UserResponse> excluir(@PathVariable @NotNull Long id) {
+    @SecurityRequirement(name = "bearerAuth")
+    public ResponseEntity<UserResponse> excluir(@PathVariable @NotNull long id) {
         service.excluirById(id);
         return ResponseEntity.noContent().build();
     }
