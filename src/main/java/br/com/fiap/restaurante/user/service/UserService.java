@@ -10,8 +10,12 @@ import br.com.fiap.restaurante.user.exception.DadosDivergentesException;
 import br.com.fiap.restaurante.user.exception.DuplicateUserDataException;
 import br.com.fiap.restaurante.user.exception.UsuarioDesconhecidoException;
 import br.com.fiap.restaurante.user.repository.UserRepository;
+
 import java.util.UUID;
 
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -69,4 +73,22 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(dto.newPassword()));
         repository.save(user);
     }
+
+
+    public UserResponse pesquisarPorLogin(@NotBlank @Size(max = 60) String login)  {
+
+        return UserResponse.from(repository.findByLoginIgnoreCase(login));
+
+    }
+
+    public UserResponse atualizarById(Long id, UserResponse dto) {
+        User user = modelMapper.map(dto, User.class);
+        user = repository.save(user);
+        return modelMapper.map(user, UserResponse.class);
+    }
+
+    public void excluirById(Long id) {
+        repository.deleteById(id);
+    }
+
 }
